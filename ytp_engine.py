@@ -5,7 +5,7 @@ Import this into any video script to get all effects, fonts, colors, and helpers
 
 Usage:
     import sys, os
-    sys.path.insert(0, os.path.expanduser("~/.claude/skills/glitch-video/scripts"))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from ytp_engine import *
 """
 
