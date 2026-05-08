@@ -29,7 +29,9 @@ def fr(bg=VOID_BLACK):
 def done(img, fd, n, fx_level=2):
     if fx_level > 0:
         img = ytp_fx(img, fx_level)
-    add_watermark(img, WIDTH, HEIGHT, handle=BRAND_HANDLE)
+    # PATCH 2026-05-08: Drey's add_watermark signature is (img, w, h, text=, opacity=);
+    # original code passed `handle=` which doesn't exist. Use BRAND_HANDLE as text.
+    add_watermark(img, WIDTH, HEIGHT, text=BRAND_HANDLE)
     save_frame(img, fd, n)
 
 
